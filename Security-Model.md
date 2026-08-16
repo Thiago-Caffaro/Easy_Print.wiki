@@ -15,7 +15,7 @@ v1.0 has no application login and is intended only for a trusted LAN or Tailscal
 ## Threats and controls
 
 | Threat | Required controls |
-|---|---|
+| --- | --- |
 | Command/option injection | No shell, separated arguments, executable allowlist, semantic option allowlist, typed validation |
 | Malicious upload | Request limits, signature/MIME/extension agreement, format parser limits, private random path, no execution |
 | Path traversal | Ignore client paths, server-generated names, containment checks, private non-public storage |
@@ -24,16 +24,18 @@ v1.0 has no application login and is intended only for a trusted LAN or Tailscal
 | Resource exhaustion | Body/file/count/page limits, process timeouts, concurrency bounds, output limits, cleanup sweeper |
 | Data leakage | Metadata-only history, sanitized errors, redaction, no document logging, short temporary lifetime |
 | CUPS privilege expansion | Non-admin client access; no `lpadmin`; web container has no USB/spool/config mount |
-| Proxy spoofing | Trust forwarded headers only from configured proxy addresses |
+| Proxy spoofing | Proxy overwrites forwarding headers; application does not consume them for trust decisions without a future explicit trusted-proxy model |
 | Dependency/container compromise | Lock files, reviewable updates, vulnerability checks, non-root runtime, minimal image and capabilities |
 
 ## HTTP baseline
 
-- State-changing routes use POST and CSRF protection.
+- Every `POST`, `PUT`, `PATCH`, and `DELETE` request passes global CSRF validation.
 - Cookies are `HttpOnly`, `SameSite=Lax` or stricter, and `Secure` when TLS is used.
-- Set restrictive content type, framing, referrer, and MIME-sniffing headers.
+- Set a same-origin CSP plus restrictive content type, framing, referrer, permissions, opener/resource, cache, and MIME-sniffing headers.
+- Apply matching request limits at the proxy, PHP parser, application, and format validator boundaries.
 - Do not enable permissive CORS; cross-origin API use is not a v1 requirement.
-- Generate one correlation ID per request and never accept an arbitrary unbounded value from the client.
+- Generate one correlation ID per request, return it in `X-Request-ID`, and ignore client-supplied identifiers.
+- Allowlist and bound structured log context; exceptions contribute class only, never message, stack, arguments, or path.
 
 ## Container baseline
 
@@ -50,4 +52,3 @@ Security findings use GitHub private vulnerability reporting as defined in `SECU
 ## Release gate
 
 Before v1.0, complete threat-model review, dependency audit, upload abuse tests, command-injection tests, authorization-by-topology documentation, container-permission review, and secret/log inspection.
-

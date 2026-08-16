@@ -9,6 +9,7 @@
 - [[Data and Retention]]
 - [[Security Model]]
 - [[Deployment]]
+- [[Observability]]
 - [[Testing Strategy]]
 - [[Localization]]
 - [[Troubleshooting]]

@@ -7,7 +7,7 @@ Easy Print is a printer-agnostic, self-hosted web interface for printer queues a
 ## Start here
 
 | If you want to... | Read |
-|---|---|
+| --- | --- |
 | Understand the product boundary | [[Product Scope]] |
 | Review runtime components and trust boundaries | [[Architecture]] |
 | Implement use cases and entities | [[Domain Model]] and [[Code Structure]] |
@@ -15,6 +15,7 @@ Easy Print is a printer-agnostic, self-hosted web interface for printer queues a
 | Implement metadata retention | [[Data and Retention]] |
 | Review threat controls | [[Security Model]] |
 | Run the project | [[Deployment]] |
+| Monitor health and diagnose requests | [[Observability]] |
 | Add or validate behavior | [[Testing Strategy]] |
 | Diagnose failures | [[Troubleshooting]] |
 | Pick up planned work | [[Roadmap]] and the [GitHub Project](https://github.com/Thiago-Caffaro/Easy_Print/projects) |
@@ -36,4 +37,3 @@ When these disagree, open an Issue and update the relevant documents in the same
 ## Working language
 
 Code, commits, Issues, pull requests, and project documentation are written in English. The product interface is Portuguese-first (`pt-BR`) and translation-ready for English (`en`).
-
